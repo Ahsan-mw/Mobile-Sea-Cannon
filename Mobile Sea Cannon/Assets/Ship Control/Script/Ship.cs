@@ -7,6 +7,7 @@ public class Ship : MonoBehaviour
 {
 
     [Header("Ship Setting")]
+    [SerializeField] ShipPart shipPart;
     [SerializeField] Health health;
 
     [SerializeField] float baseSpeed;
@@ -25,6 +26,7 @@ public class Ship : MonoBehaviour
 
    [SerializeField] public WayPoint currentWayPoint;
     [SerializeField] public WayPoint assignWaypoint ;
+    
 
 
 
@@ -92,6 +94,8 @@ public class Ship : MonoBehaviour
    
     void Update()
     {
+
+        shipPart.Update(health.Ratio);
         Debug.Log(health.health);
         Debug.Log(health.Ratio);
        
