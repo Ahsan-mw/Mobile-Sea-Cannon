@@ -45,9 +45,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3a86a23f13ceff449a190d5726ddfe7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ship
-  Speed: 10.34
+  Speed: 35.38
   turnSpeed: 60
+  isAlive: 1
   currentWayPoint: {fileID: 0}
+  assignWaypoint: {fileID: 0}
 --- !u!1001 &8078779492199840810
 PrefabInstance:
   m_ObjectHideFlags: 0

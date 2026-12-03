@@ -10,10 +10,13 @@ public class Ship : MonoBehaviour
     [SerializeField] float Speed;
     [SerializeField] float turnSpeed;
 
+    [SerializeField] public  bool isAlive = true;
 
-   [SerializeField] public WayPoint currentWayPoint; 
-   
-    
+
+   [SerializeField] public WayPoint currentWayPoint;
+    [SerializeField] public WayPoint assignWaypoint ;
+
+
 
     void Start()
     {
@@ -27,7 +30,7 @@ public class Ship : MonoBehaviour
     }
 
 
-    bool isAtlastWayPoint()
+    public bool isAtlastWayPoint()
     {
         return currentWayPoint.NextWaypoint == null &&
                isAtWayPoint(currentWayPoint);
