@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Text.Json.Serialization;
 using UnityEngine;
 
@@ -6,11 +7,20 @@ public class Ship : MonoBehaviour
 {
 
     [Header("Ship Setting")]
+    [SerializeField] Health health;
 
-    [SerializeField] float Speed;
+    [SerializeField] float baseSpeed;
+    private float Speed 
+    {
+        get { return baseSpeed * health.Ratio; }
+    
+    
+    }
     [SerializeField] float turnSpeed;
+    [SerializeField] float sinkSpeed ;
+    [SerializeField] float sinkRotateSpeed;
 
-    [SerializeField] public  bool isAlive = true;
+    public  bool isAlive =>health.alive;
 
 
    [SerializeField] public WayPoint currentWayPoint;
@@ -20,9 +30,17 @@ public class Ship : MonoBehaviour
 
     void Start()
     {
+        health.Death.AddListener(onDeath);
         
     }
 
+
+    void onDeath()
+    {
+
+        StartCoroutine(DestructionSequence());
+        StartCoroutine(SinkingSequence());
+    }
     bool isAtWayPoint(WayPoint wayPoint)
     {
         Vector3 direction = wayPoint.Position - transform.position;
@@ -39,15 +57,56 @@ public class Ship : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        Gizmos.color = Color.white;
+        if (currentWayPoint != null)
+        {
+            Gizmos.color = Color.white;
 
-        Gizmos.DrawLine(transform.position, currentWayPoint.Position);
+            Gizmos.DrawLine(transform.position, currentWayPoint.Position);
+        }
     }
     // Update is called once per frame
+
+    IEnumerator DestructionSequence()
+    {
+        yield return new WaitForSeconds(2);
+        Destroy(gameObject);
+    }
+
+    IEnumerator SinkingSequence()
+    {
+        yield return null;
+        while (true)
+        {
+
+            transform.position += Vector3.down * sinkSpeed * Time.deltaTime;
+           
+
+                transform.Rotate(sinkRotateSpeed, 0f, 0f,Space.Self);
+            
+           yield return null;
+
+        }
+    }
+
+
+   
     void Update()
     {
+        Debug.Log(health.health);
+        Debug.Log(health.Ratio);
+       
 
-        if (currentWayPoint == null)
+
+
+
+
+
+
+
+
+
+
+        if (currentWayPoint == null || !isAlive)
             return;
 
         if (isAtlastWayPoint())

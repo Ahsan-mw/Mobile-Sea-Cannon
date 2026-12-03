@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4918712052152370542}
   - component: {fileID: 1744062227052496202}
+  - component: {fileID: 5243476243424410640}
   m_Layer: 0
   m_Name: Ship
   m_TagString: Untagged
@@ -45,11 +46,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3a86a23f13ceff449a190d5726ddfe7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ship
-  Speed: 35.38
-  turnSpeed: 60
-  isAlive: 1
+  health: {fileID: 5243476243424410640}
+  baseSpeed: 10
+  turnSpeed: 77.6
+  sinkSpeed: 3.5
+  sinkRotateSpeed: -0.3
   currentWayPoint: {fileID: 0}
   assignWaypoint: {fileID: 0}
+--- !u!114 &5243476243424410640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5749815042049281226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11ebf771766e4874d83bad1cc0de63cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  health: 20
+  alive: 1
+  Death:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &8078779492199840810
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -13,6 +13,8 @@ public class ShipManager : MonoBehaviour
     [SerializeField] int MaxShipCount = 3;
     private void Start()
     {
+
+        
         StartCoroutine(ShipSpawner());
     }
 
@@ -46,13 +48,13 @@ public class ShipManager : MonoBehaviour
             if (ship.isAtlastWayPoint())
             {
                 shipList.RemoveAt(i);
-                Destroy(ship.gameObject);
+               
             }
 
-            else if (!ship.isAlive)
+            else if (ship==null)
             {
                 shipList.RemoveAt(i);
-                Destroy(ship.gameObject);
+               
 
             }
         }
