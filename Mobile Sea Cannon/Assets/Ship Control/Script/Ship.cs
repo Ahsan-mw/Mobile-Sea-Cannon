@@ -11,7 +11,7 @@ public class Ship : MonoBehaviour
     [SerializeField] float turnSpeed;
 
 
-   [SerializeField] WayPoint currentWayPoint; 
+   [SerializeField] public WayPoint currentWayPoint; 
    
     
 
@@ -33,6 +33,13 @@ public class Ship : MonoBehaviour
                isAtWayPoint(currentWayPoint);
     }
 
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.white;
+
+        Gizmos.DrawLine(transform.position, currentWayPoint.Position);
+    }
     // Update is called once per frame
     void Update()
     {
