@@ -845,11 +845,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3b4e9ee3b87ecc41a1573ef20d2e3bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipManager
-  currentShip: {fileID: 1744062227052496202, guid: f62eae656235ba546b1fed11e5130b5f, type: 3}
   wayPoints:
   - {fileID: 176024173}
   - {fileID: 72198400}
   - {fileID: 13051364}
+  shipList: []
+  ShipsScriptableList:
+  - {fileID: 11400000, guid: 520b132617abee1418c8d85309e271cc, type: 2}
+  - {fileID: 11400000, guid: 4d285e2c79eee41449c6f4dcccb614fa, type: 2}
+  - {fileID: 11400000, guid: 6ece51ec5b82a8c4ebbdc40fce0d4385, type: 2}
+  MaxShipCount: 5
+  spawnInterval: 3
+  randomShipsScript: []
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0

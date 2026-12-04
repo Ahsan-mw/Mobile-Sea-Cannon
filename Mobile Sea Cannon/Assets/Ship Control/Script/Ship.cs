@@ -7,28 +7,35 @@ public class Ship : MonoBehaviour
 {
 
     [Header("Ship Setting")]
+    [SerializeField] ShipsScriptableObject shipsscriptObject;
+
     [SerializeField] ShipPart shipPart;
     [SerializeField] Health health;
 
-    [SerializeField] float baseSpeed;
+
+    float baseSpeed  => shipsscriptObject.baseSpeed;
+ 
     private float Speed 
     {
-        get { return baseSpeed * health.Ratio; }
+        get { return Mathf.Lerp(shipsscriptObject.minSpeed, baseSpeed, health.Ratio); }
     
     
     }
-    [SerializeField] float turnSpeed;
-    [SerializeField] float sinkSpeed ;
-    [SerializeField] float sinkRotateSpeed;
+     float turnSpeed=>shipsscriptObject.turnSpeed;
+     float sinkSpeed=>shipsscriptObject.sinkSpeed ;
+    float sinkRotateSpeed =>shipsscriptObject.sinkRotateSpeed;
 
     public  bool isAlive =>health.alive;
 
 
    [SerializeField] public WayPoint currentWayPoint;
     [SerializeField] public WayPoint assignWaypoint ;
-    
 
 
+    private void Awake()
+    {
+        health.SetHealthPoint(shipsscriptObject.healthPoint);
+    }
 
     void Start()
     {

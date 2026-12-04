@@ -5,14 +5,19 @@ using UnityEngine.InputSystem;
 public class Health : MonoBehaviour
 {
 
-    [SerializeField] public int health=20;
-    float maxHealth = 20;
+    [SerializeField] public float health;
+    float maxHealth ;
 
     [SerializeField] public bool alive= true;
 
     public float Ratio => health / maxHealth;
 
     public UnityEvent Death;
+
+    public void SetHealthPoint(float healthPoint)
+    {
+        health = maxHealth = healthPoint;
+    }
     private void Update()
     {
         //testing

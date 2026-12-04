@@ -273,6 +273,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3a86a23f13ceff449a190d5726ddfe7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ship
+  shipsscriptObject: {fileID: 11400000, guid: 6ece51ec5b82a8c4ebbdc40fce0d4385, type: 2}
   shipPart:
     objects:
     - {fileID: 3912114675892741161}
@@ -280,10 +281,6 @@ MonoBehaviour:
     - {fileID: 9141435375428620409}
     visibleRange: {x: 0, y: 0.5}
   health: {fileID: 5243476243424410640}
-  baseSpeed: 10
-  turnSpeed: 77.6
-  sinkSpeed: 3.5
-  sinkRotateSpeed: -0.3
   currentWayPoint: {fileID: 0}
   assignWaypoint: {fileID: 0}
 --- !u!114 &5243476243424410640
