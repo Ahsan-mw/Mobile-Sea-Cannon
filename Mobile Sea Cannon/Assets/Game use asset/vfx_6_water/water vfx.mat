@@ -38,20 +38,20 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Amplitude: 4.24
+    - _Amplitude: 4.22
     - _Depth: 1
-    - _FrequencyX: 1
-    - _FrequencyZ: 1
+    - _FrequencyX: 1.55
+    - _FrequencyZ: 1.87
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Specular_Density: 1.88
-    - _Specular_Speed: 3.55
-    - _Specular_offset: 6.58
+    - _Specular_Density: 1
+    - _Specular_Speed: 1
+    - _Specular_offset: 0.4
     - _WaveSpeed: 1.33
     m_Colors:
-    - _Depth_Color: {r: 0.24230155, g: 0.9339623, b: 0.9339623, a: 1}
+    - _Depth_Color: {r: 0.078704715, g: 0, b: 1, a: 1}
     - _Specular_Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Surface_Color: {r: 0, g: 1, b: 0.9999998, a: 1}
+    - _Surface_Color: {r: 1, g: 0, b: 0.09262025, a: 1}
     - _Water_Color: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
