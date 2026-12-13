@@ -51,7 +51,7 @@ Material:
     m_Colors:
     - _Depth_Color: {r: 0.078704715, g: 0, b: 1, a: 1}
     - _Specular_Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Surface_Color: {r: 1, g: 0, b: 0.09262025, a: 1}
+    - _Surface_Color: {r: 0, g: 0.013357282, b: 1, a: 1}
     - _Water_Color: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
